@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEEP PROMPT - AI Prompt Manager</title>
+    <meta name="description" content="Organize and manage your AI prompts efficiently">
+    <meta name="theme-color" content="#2563eb">
+    
+    <!-- PWA manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Apple PWA support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="KEEP PROMPT">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32x32.png">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>📝 KEEP PROMPT</h1>
+            <p class="subtitle">Your AI Prompt Manager</p>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="add-prompt-btn">+ Add Prompt</button>
+                <button class="btn btn-secondary" id="import-btn">📁 Import</button>
+                <button class="btn btn-secondary" id="export-btn">💾 Export</button>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="search-section">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search prompts..." class="search-input">
+                    <button class="search-btn" id="search-btn">🔍</button>
+                </div>
+                <div class="filter-tags" id="filter-tags"></div>
+            </div>
+
+            <div class="prompts-grid" id="prompts-grid">
+                <!-- Prompts will be dynamically inserted here -->
+            </div>
+
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <div class="empty-icon">📝</div>
+                <h3>No prompts yet</h3>
+                <p>Start by adding your first AI prompt to organize your workflow.</p>
+                <button class="btn btn-primary" onclick="showAddPromptModal()">Add Your First Prompt</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Prompt Modal -->
+    <div class="modal" id="prompt-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Prompt</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <form id="prompt-form" class="modal-body">
+                <div class="form-group">
+                    <label for="prompt-title">Title *</label>
+                    <input type="text" id="prompt-title" required placeholder="e.g., Code Review Assistant">
+                </div>
+                
+                <div class="form-group">
+                    <label for="prompt-text">Prompt Text *</label>
+                    <textarea id="prompt-text" rows="6" required placeholder="Enter your AI prompt here..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="prompt-tags">Tags</label>
+                    <input type="text" id="prompt-tags" placeholder="e.g., coding, review, productivity (comma-separated)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="prompt-category">Category</label>
+                    <select id="prompt-category">
+                        <option value="">Select category</option>
+                        <option value="coding">Coding</option>
+                        <option value="writing">Writing</option>
+                        <option value="analysis">Analysis</option>
+                        <option value="creative">Creative</option>
+                        <option value="productivity">Productivity</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Prompt</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Prompt Modal -->
+    <div class="modal" id="view-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="view-title"></h2>
+                <div class="modal-actions">
+                    <button class="btn btn-small" id="edit-prompt-btn">Edit</button>
+                    <button class="btn btn-small btn-danger" id="delete-prompt-btn">Delete</button>
+                    <button class="close-btn" id="close-view-modal">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="prompt-meta">
+                    <span class="category-badge" id="view-category"></span>
+                    <div class="tags-container" id="view-tags"></div>
+                </div>
+                <div class="prompt-text-container">
+                    <pre id="view-prompt-text"></pre>
+                    <button class="btn btn-primary copy-btn" id="copy-prompt-btn">📋 Copy</button>
+                </div>
+                <div class="prompt-stats">
+                    <small>Created: <span id="view-created-date"></span></small>
+                    <small>Last used: <span id="view-last-used"></span></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => console.log('SW registered'))
+                    .catch(error => console.log('SW registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>
